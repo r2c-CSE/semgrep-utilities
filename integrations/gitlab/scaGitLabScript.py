@@ -13,7 +13,7 @@ def conversion_semgrep_to_gitlab(report_semgrep, data, lowering_unreachable):
         for vuln in data_semgrep['results']:
             if vuln['check_id'].startswith('ssc-'):
 
-                links = [{"url": ref} for ref in vuln.get('extra').get('metadata')['references']]
+                links = [{"url": ref} for ref in vuln.get('extra').get('metadata').get('references', [])]
                 package_name = vuln.get('extra').get('sca_info').get('dependency_match').get('found_dependency')['package']
                 # get the last CWE in the list of CWEs (if more than 1 exists)
                 # if `cwe` does not exist, return empty list, if empty list, return list with default data
